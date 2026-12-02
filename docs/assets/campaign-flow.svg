@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-labelledby="title desc">
+  <title id="title">Campaign-to-CRM Tracker</title>
+  <desc id="desc">Diagram alur Kopi Reka dengan tiga tahap yaitu tangkap UTM, follow-up di inbox AE, dan hitung Deal di laporan campaign.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 H 0 V 32" fill="none" stroke="#cde8da" stroke-opacity=".13"/>
+    </pattern>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6z" fill="#d4ef64"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="370" rx="24" fill="#14392e"/>
+  <rect width="1200" height="370" rx="24" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="48" y="40" width="38" height="38" rx="10" fill="#d4ef64"/>
+    <text x="67" y="66" text-anchor="middle" fill="#102c25" font-size="18" font-weight="700">K.</text>
+    <text x="102" y="65" fill="#d5e6dc" font-size="16" font-weight="700" letter-spacing="2">KOPI REKA / DEMO KEMITRAAN</text>
+    <text x="46" y="135" fill="#f7f7f1" font-size="54" font-weight="700" letter-spacing="-2">Dari klik iklan sampai <tspan fill="#d4ef64">Deal.</tspan></text>
+    <path d="M383 259H426 M772 259H815" stroke="#d4ef64" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(48 191)">
+      <rect width="330" height="132" rx="18" fill="#f7f7f1"/>
+      <text x="24" y="36" fill="#4a6a5e" font-size="15" font-weight="700" letter-spacing="1.5">LANDING PAGE</text>
+      <text x="24" y="76" fill="#102c25" font-size="28" font-weight="700">Tangkap UTM</text>
+      <text x="24" y="108" fill="#476359" font-size="16">meta / paid_social / demo_kemitraan</text>
+    </g>
+    <g transform="translate(437 191)">
+      <rect width="330" height="132" rx="18" fill="#e5eee7"/>
+      <text x="24" y="36" fill="#4a6a5e" font-size="15" font-weight="700" letter-spacing="1.5">INBOX CRM</text>
+      <text x="24" y="76" fill="#102c25" font-size="28" font-weight="700">Follow-up oleh AE</text>
+      <text x="24" y="108" fill="#476359" font-size="16">Baru → Dihubungi → Deal</text>
+    </g>
+    <g transform="translate(826 191)">
+      <rect width="326" height="132" rx="18" fill="#d4ef64"/>
+      <text x="24" y="36" fill="#3e592a" font-size="15" font-weight="700" letter-spacing="1.5">LAPORAN CAMPAIGN</text>
+      <text x="24" y="76" fill="#102c25" font-size="28" font-weight="700">Hitung Deal</text>
+      <text x="24" y="108" fill="#3e592a" font-size="16">Filter sumber dan campaign</text>
+    </g>
+  </g>
+</svg>

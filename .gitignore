@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+web/node_modules
+web/.next
+api/bin
+api/*.exe
+api/.cache-go
+api/.modcache
+web/.npm-cache
+web/tsconfig.tsbuildinfo
+*.log

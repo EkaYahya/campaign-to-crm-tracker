@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-campaign_tracker}
+      POSTGRES_USER: ${POSTGRES_USER:-tracker}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tracker_local_only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      retries: 20
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://tracker:tracker_local_only@db:5432/campaign_tracker?sslmode=disable}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@demo.id}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Demo123!}
+      SESSION_SECRET: ${SESSION_SECRET:-local-demo-secret-change-for-deployment}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+      CRM_MODE: ${CRM_MODE:-demo}
+      CRM_INTAKE_URL: ${CRM_INTAKE_URL:-}
+      CRM_TOKEN: ${CRM_TOKEN:-}
+      CRM_CALLBACK_TOKEN: ${CRM_CALLBACK_TOKEN:-}
+      DEMO_FAIL_FIRST_ATTEMPT: ${DEMO_FAIL_FIRST_ATTEMPT:-false}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build:
+      context: ./web
+      args:
+        API_INTERNAL_URL: http://api:8080
+        USE_PREBUILT_WEB: ${USE_PREBUILT_WEB:-false}
+    environment:
+      API_INTERNAL_URL: http://api:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+  test-db:
+    profiles: ["test"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: campaign_tracker_test
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: tracker_local_only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracker -d campaign_tracker_test"]
+      interval: 2s
+      retries: 20
+  api-test:
+    profiles: ["test"]
+    image: golang:1.24-alpine
+    working_dir: /src
+    volumes:
+      - ./api:/src
+      - gomodcache:/go/pkg/mod
+    environment:
+      TEST_DATABASE_URL: postgres://tracker:tracker_local_only@test-db:5432/campaign_tracker_test?sslmode=disable
+    command: ["go", "test", "-count=1", "./..."]
+    depends_on:
+      test-db:
+        condition: service_healthy
+volumes:
+  pgdata:
+  gomodcache:

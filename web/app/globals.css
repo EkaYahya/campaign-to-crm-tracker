@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { background: #f7f7f1; color: #102c25; }
+::selection { background: #d4ef64; color: #102c25; }
+.gridpaper { background-image: linear-gradient(#ffffff12 1px, transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px); background-size: 28px 28px; }
+.shadow-soft { box-shadow: 0 20px 60px rgba(16,44,37,.10); }

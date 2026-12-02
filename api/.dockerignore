@@ -1,0 +1,5 @@
+.cache-go
+.modcache
+.env*
+bin
+*.exe
