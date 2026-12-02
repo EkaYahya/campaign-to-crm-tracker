@@ -10,6 +10,8 @@
 
 Tim marketing perlu mengetahui sumber lead yang menghasilkan penjualan. Tantangannya adalah mempertahankan atribusi dari landing page, menghindari perhitungan ganda ketika lead mengirim ulang formulir, dan memasukkan hasil kerja AE kembali ke laporan marketing.
 
+![Alur Kopi Reka dari landing page ke inbox AE hingga laporan campaign](assets/campaign-flow.svg)
+
 ## Keputusan yang bisa dibahas saat interview
 
 | Pertanyaan | Jawaban dari implementasi |
@@ -23,7 +25,11 @@ Tim marketing perlu mengetahui sumber lead yang menghasilkan penjualan. Tantanga
 
 ## Bukti dari demo
 
-Satu lead baru dari `meta / paid_social / demo_kemitraan` muncul di laporan dengan status `Sent`. Saat AE mengubahnya dari **Baru** ke **Dihubungi** lalu **Deal**, KPI Deal pada filter Meta naik dari **1 ke 2**. Submit ulang nomor tersebut dengan format `+62` mengembalikan konfirmasi yang sama dan mempertahankan total **3 lead unik** pada filter tersebut.
+Lead fiktif **Nara Contoh** dari `meta / paid_social / demo_kemitraan` muncul di laporan dengan status `Sent`. Saat AE mengubahnya dari **Baru** ke **Dihubungi** lalu **Deal**, KPI Deal pada filter Meta naik dari **2 ke 3**.
+
+![Dashboard demo setelah Nara Contoh menjadi Deal pada filter Meta dan demo_kemitraan](assets/dashboard-deal.png)
+
+Dalam pengujian terpisah, submit ulang nomor yang sama dalam format `+62` memberi konfirmasi yang sama dan tidak menambah lead unik.
 
 Tes dengan PostgreSQL menjalankan dua submit secara bersamaan dan mengecek bahwa database memiliki satu lead dan satu job. Tes HTTP mensimulasikan respons `503`, memeriksa bahwa kedua percobaan menggunakan kunci idempotensi yang sama, lalu mengirim callback Deal. [Baca tesnya](../api/main_test.go)
 

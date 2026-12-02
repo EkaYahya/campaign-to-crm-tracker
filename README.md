@@ -4,11 +4,31 @@
 
 **Lacak calon mitra dari klik iklan sampai Deal.** Studi kasus full-stack oleh [Eka Yahya](https://github.com/EkaYahya), dengan Kopi Reka sebagai brand fiktif dan `demo_kemitraan` sebagai campaign demo.
 
-[Demo 90 detik](#demo-90-detik) · [Studi kasus](docs/case-study.md) · [Arsitektur](#arsitektur) · [Kontrak CRM](docs/crm-integration.md) · [Jalankan lokal](#jalankan-lokal)
-
-![Alur Kopi Reka dari atribusi iklan ke laporan deal](docs/assets/campaign-flow.svg)
+[Tangkapan layar](#tangkapan-layar-demo) · [Demo 90 detik](#demo-90-detik) · [Studi kasus](docs/case-study.md) · [Arsitektur](#arsitektur) · [Kontrak CRM](docs/crm-integration.md) · [Jalankan lokal](#jalankan-lokal)
 
 **Next.js App Router · TypeScript · Tailwind CSS · Go net/http · PostgreSQL · Docker Compose**
+
+## Tangkapan layar demo
+
+### Landing page kemitraan
+
+![Landing page Kopi Reka dengan formulir nama dan WhatsApp untuk calon mitra](docs/assets/landing-desktop.png)
+
+Calon mitra membuka landing page dari iklan dan mengisi formulir konsultasi.
+
+### Dashboard campaign setelah Deal
+
+![Dashboard dengan filter Meta dan demo_kemitraan. Nara Contoh berstatus Sent dan Deal, dan KPI Deal menunjukkan tiga.](docs/assets/dashboard-deal.png)
+
+Lead fiktif **Nara Contoh** masuk dari `meta / paid_social / demo_kemitraan`, terkirim ke CRM, lalu ditandai **Deal**. KPI Deal pada filter ini naik dari **2 ke 3**.
+
+<details>
+<summary>Lihat tangkapan layar konfirmasi di ponsel</summary>
+
+<br>
+<img src="docs/assets/lead-confirmation-mobile.png" width="340" alt="Landing page Kopi Reka di ponsel dengan pesan Terima kasih setelah formulir dikirim">
+
+</details>
 
 ## Masalah yang diselesaikan
 
@@ -95,7 +115,7 @@ docker compose --profile test run --rm api-test
 | AE menyelesaikan follow-up | Transisi ke Deal terlihat pada laporan campaign terfilter |
 | CRM HTTP mengirim callback | Callback memperbarui status lead yang sudah dikirim |
 
-Tes unit, dua tes integrasi PostgreSQL, build Go, typecheck, dan build Next.js sudah lulus secara lokal. Uji alur melalui Compose menunjukkan KPI Deal pada filter Meta naik dari **1 ke 2** setelah follow-up, dengan **3 lead terfilter** termasuk satu lead baru. Angka ini berasal dari data fiktif. [Kode tes](api/main_test.go)
+Tes unit, dua tes integrasi PostgreSQL, build Go, typecheck, dan build Next.js sudah lulus. Uji browser pada Compose juga memeriksa bahwa UTM tetap tersimpan setelah query URL dihapus, event analytics hanya membawa nama campaign, dan KPI Deal naik setelah follow-up. [Kode tes integrasi](api/main_test.go)
 
 ## Integrasi CRM
 
